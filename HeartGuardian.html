@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartGuardian Pro - Advanced Heart Monitoring System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d00000;
+            --secondary: #1d3557;
+            --accent: #a8dadc;
+            --light: #f1faee;
+            --dark: #0d1b2a;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --gray: #8d99ae;
+            --light-gray: #edf2f4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .logo-text span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+        
+        .emergency-alert {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .emergency-alert:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        /* Defibrillator Section */
+        .defibrillator {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .defibrillator-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .defibrillator-text {
+            flex: 1;
+        }
+        
+        .defibrillator-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .defibrillator h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .defibrillator-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Alert System */
+        .alert-system {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .alert-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .alert-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .alert-container h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .notification-preview {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .notification-icon {
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .emergency-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .emergency-number {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Exercise Guide */
+        .exercise-guide {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .exercise-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .exercise-img {
+            height: 180px;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--secondary);
+        }
+        
+        .exercise-content {
+            padding: 25px;
+        }
+        
+        .exercise-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content, .defibrillator-content {
+                flex-direction: column;
+            }
+            
+            .hero-text, .defibrillator-text {
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-container {
+                position: relative;
+            }
+            
+            .mobile-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .mobile-menu.active {
+                display: flex;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .features, .defibrillator, .alert-system, .exercise-guide {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .emergency-numbers {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .alert-container {
+                padding: 30px 20px;
+            }
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="logo-text">Heart<span>Guardian</span> Pro</div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="desktop-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#defibrillator">Defibrillator</a></li>
+                    <li><a href="#alerts">Alert System</a></li>
+                    <li><a href="#exercise">Exercise Guide</a></li>
+                    <li><a href="#disease">Heart Conditions</a></li>
+                </ul>
+            </nav>
+            
+            <div class="emergency-alert" id="emergencyTrigger">
+                <i class="fas fa-phone-alt"></i>
+                Emergency Alert
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#defibrillator">Defibrillator</a>
+            <a href="#alerts">Alert System</a>
+            <a href="#exercise">Exercise Guide</a>
+            <a href="#disease">Heart Conditions</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Advanced Heart Monitoring with Defibrillator Integration</h1>
+                    <p>HeartGuardian Pro provides real-time heart monitoring, automatic defibrillation during mini-attacks, and immediate emergency response to save lives and prevent cardiac emergencies.</p>
+                    <a href="#features" class="cta-button">Explore Features</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Image placeholder - in real implementation, use actual image -->
+                    <div style="background-color: var(--accent); height: 350px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 24px; font-weight: bold;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-heartbeat" style="font-size: 80px; margin-bottom: 20px; color: var(--primary);"></i>
+                            <div>Heart Monitoring System</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comprehensive Heart Health Features</h2>
+                <p>Our system provides all-in-one solution for heart patients, doctors, and caregivers with advanced monitoring and emergency response capabilities.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Real-Time Heart Monitoring</h3>
+                    <p>Continuous tracking of heart rate, rhythm, and vital signs with AI-powered analysis to detect anomalies before they become critical.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>Heart Condition Analysis</h3>
+                    <p>Comprehensive database of heart diseases with symptoms, risk factors, and personalized insights based on your monitoring data.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Doctor Consultation</h3>
+                    <p>Direct connection to cardiologists for virtual consultations, prescription management, and treatment plan adjustments.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <h3>Personalized Remedies</h3>
+                    <p>Evidence-based recommendations for medications, lifestyle changes, and dietary adjustments tailored to your specific condition.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Alert System</h3>
+                    <p>Immediate notifications to patients, caregivers, and emergency services when abnormal heart activity is detected.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Exercise Guidance</h3>
+                    <p>Personalized heart-safe exercise routines with real-time monitoring during physical activity to ensure safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Defibrillator Section -->
+    <section class="defibrillator" id="defibrillator">
+        <div class="container">
+            <div class="defibrillator-content">
+                <div class="defibrillator-text">
+                    <h2>Integrated Defibrillator Technology</h2>
+                    <p>Our HeartGuardian Pro system includes a wearable defibrillator that automatically detects life-threatening arrhythmias and delivers a controlled electric shock to restore normal heart rhythm during a mini heart attack.</p>
+                    
+                    <h3 style="margin-top: 25px; margin-bottom: 15px;">How It Works:</h3>
+                    <ul style="padding-left: 20px; margin-bottom: 25px;">
+                        <li>Continuous monitoring of heart's electrical activity</li>
+                        <li>Automatic detection of ventricular fibrillation or tachycardia</li>
+                        <li>Charges and delivers shock within seconds of detection</li>
+                        <li>Immediately alerts emergency contacts and services</li>
+                        <li>Provides post-event data to healthcare providers</li>
+                    </ul>
+                    
+                    <a href="#alerts" class="cta-button">Learn About Alert System</a>
+                </div>
+                <div class="defibrillator-image">
+                    <!-- Image placeholder -->
+                    <div style="background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%); height: 350px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-heartbeat" style="font-size: 100px; margin-bottom: 20px;"></i>
+                            <div style="font-size: 24px; font-weight: bold;">Wearable Defibrillator</div>
+                            <div style="margin-top: 10px;">Automated External Defibrillator (AED) Technology</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Alert System -->
+    <section class="alert-system" id="alerts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Emergency Alert & Notification System</h2>
+                <p>When a potential cardiac event is detected, our system immediately triggers a multi-level alert protocol to ensure rapid response.</p>
+            </div>
+            
+            <div class="alert-container">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                
+                <h3>Immediate Emergency Response Protocol</h3>
+                
+                <div class="notification-preview">
+                    <div class="notification-header">
+                        <div class="notification-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div style="font-weight: bold;">HeartGuardian Alert: Abnormal Heart Rhythm Detected</div>
+                    </div>
+                    <div>Potential cardiac event detected. Defibrillator activated. Emergency services have been notified. Please remain calm and follow instructions.</div>
+                </div>
+                
+                <p style="text-align: center; margin-bottom: 20px;">In case of emergency, our system automatically contacts:</p>
+                
+                <div class="emergency-numbers">
+                    <div class="emergency-number">
+                        <i class="fas fa-ambulance"></i>
+                        Local Emergency: 911
+                    </div>
+                    <div class="emergency-number">
+                        <i class="fas fa-user-md"></i>
+                        Designated Doctor
+                    </div>
+                    <div class="emergency-number">
+                        <i class="fas fa-user-friends"></i>
+                        Emergency Contacts
+                    </div>
+                </div>
+                
+                <button class="cta-button" style="margin-top: 30px;" id="testAlert">Test Alert System (Simulation)</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Exercise Guide -->
+    <section class="exercise-guide" id="exercise">
+        <div class="container">
+            <div class="section-title">
+                <h2>Heart-Healthy Exercise Guide</h2>
+                <p>Safe, doctor-approved exercises for heart patients with real-time monitoring integration.</p>
+            </div>
+            
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <div class="exercise-img">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Brisk Walking</h3>
+                        <p>Low-impact aerobic exercise that improves circulation and strengthens the heart without excessive strain.</p>
+                        <p><strong>Recommended:</strong> 30 minutes, 5 days/week</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <div class="exercise-img">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Swimming</h3>
+                        <p>Full-body workout that builds endurance and cardiovascular fitness with minimal joint impact.</p>
+                        <p><strong>Recommended:</strong> 20-30 minutes, 3-4 days/week</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <div class="exercise-img">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Stationary Cycling</h3>
+                        <p>Controlled cardiovascular exercise that allows for heart rate monitoring in a safe environment.</p>
+                        <p><strong>Recommended:</strong> 25-35 minutes, 4-5 days/week</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <div class="exercise-img">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Yoga & Stretching</h3>
+                        <p>Improves flexibility, reduces stress, and promotes circulation with gentle, controlled movements.</p>
+                        <p><strong>Recommended:</strong> 20-30 minutes daily</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>HeartGuardian Pro</h3>
+                    <p>Advanced heart monitoring system with defibrillator integration for patients, doctors, and caregivers. Saving lives through technology.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <div style="background-color: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div style="background-color: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div style="background-color: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#defibrillator">Defibrillator</a></li>
+                        <li><a href="#alerts">Alert System</a></li>
+                        <li><a href="#exercise">Exercise Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Medical Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Heart Conditions Database</a></li>
+                        <li><a href="#">Doctor Directory</a></li>
+                        <li><a href="#">Medication Guides</a></li>
+                        <li><a href="#">Emergency Protocols</a></li>
+                        <li><a href="#">Research & Studies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <!-- <li><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> Support: 1-800-HEART-123</li> -->
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> help@heartguardian.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 117-121, Vishwamitra Marg, Hanuman Nagar Ext., Sirsi Road, Jaipur - 302012</li>
+                        <li><i class="fas fa-ambulance" style="margin-right: 10px; color: var(--primary);"></i> Emergency: 108</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 HeartGuardian Pro. All rights reserved. This website provides general health information and is not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Emergency Alert Modal -->
+    <div id="emergencyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(230, 57, 70, 0.95); z-index: 2000; color: white; text-align: center; padding: 20px; align-items: center; justify-content: center; flex-direction: column;">
+        <div style="font-size: 80px; margin-bottom: 20px;">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h1 style="font-size: 48px; margin-bottom: 20px;">EMERGENCY ALERT ACTIVATED</h1>
+        <p style="font-size: 22px; max-width: 800px; margin-bottom: 30px;">Abnormal heart rhythm detected. Defibrillator activated. Emergency services have been notified.</p>
+        <div style="font-size: 24px; margin-bottom: 30px;">
+            <div><i class="fas fa-ambulance"></i> Ambulance: Dispatched</div>
+            <div style="margin-top: 10px;"><i class="fas fa-user-md"></i> Doctor: Notified</div>
+        </div>
+        <button id="closeEmergency" style="background-color: white; color: var(--primary-dark); border: none; padding: 15px 40px; font-size: 18px; font-weight: bold; border-radius: 30px; cursor: pointer;">Simulation Ended - Close Alert</button>
+    </div>
+    
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mobileMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Emergency alert functionality
+        const emergencyTrigger = document.getElementById('emergencyTrigger');
+        const testAlertBtn = document.getElementById('testAlert');
+        const emergencyModal = document.getElementById('emergencyModal');
+        const closeEmergencyBtn = document.getElementById('closeEmergency');
+        
+        // Function to trigger emergency alert
+        function triggerEmergencyAlert() {
+            emergencyModal.style.display = 'flex';
+            
+            // In a real system, this would trigger actual emergency calls
+            console.log("Emergency alert triggered! In a real system, this would:");
+            console.log("1. Activate defibrillator if needed");
+            console.log("2. Contact emergency services (911)");
+            console.log("3. Notify designated doctor");
+            console.log("4. Alert emergency contacts");
+        }
+        
+        emergencyTrigger.addEventListener('click', triggerEmergencyAlert);
+        testAlertBtn.addEventListener('click', triggerEmergencyAlert);
+        
+        closeEmergencyBtn.addEventListener('click', () => {
+            emergencyModal.style.display = 'none';
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Demo notification for alert system
+        setTimeout(() => {
+            console.log("System initialized: Heart monitoring active");
+            console.log("Defibrillator: Connected and ready");
+            console.log("Alert system: Online");
+        }, 1000);
+    </script>
+</body>
+</html>
+
+<style>
+     
+       @media (min-width: 700px) and (max-width: 3600px) {
+       
+            .mobile-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 15px rgba(15, 13, 13, 0.1);
+                padding: 20px;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+        
+        }
+        
+</style>
